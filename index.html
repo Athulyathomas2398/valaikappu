@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Our Journey 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffe6f0, #e6f7ff);
+    overflow: hidden;
+}
+
+/* SLIDES - CENTER FIX */
+.slide {
+    display: none;
+    height: 100vh;
+    width: 100%;
+
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    padding: 20px;
+    box-sizing: border-box;
+    animation: fade 0.8s;
+    overflow-y: auto;
+}
+
+.active {
+    display: flex;
+}
+
+img {
+    width: 85%;
+    max-width: 300px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    color: #d46a92;
+    margin: 10px 0;
+}
+
+h2 {
+    color: #444;
+    margin: 10px 0;
+}
+
+p {
+    font-size: 15px;
+    color: #444;
+    line-height: 1.6;
+    max-width: 90%;
+}
+
+/* BUTTONS */
+.nav-btn {
+    position: fixed;
+    bottom: 20px;
+    background: #d46a92;
+    color: white;
+    border: none;
+    padding: 12px 14px;
+    border-radius: 50%;
+    font-size: 18px;
+    z-index: 999;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.prev { left: 15px; }
+.next { right: 15px; }
+
+/* DOTS */
+.dots {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 999;
+}
+
+.dot {
+    height: 8px;
+    width: 8px;
+    margin: 3px;
+    background: #ccc;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.active-dot {
+    background: #d46a92;
+}
+
+/* ANIMATION */
+@keyframes fade {
+    from {opacity: 0; transform: translateY(10px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+    p { font-size: 14px; }
+    h1 { font-size: 22px; }
+    h2 { font-size: 18px; }
+
+    .nav-btn {
+        width: 42px;
+        height: 42px;
+        padding: 0;
+        font-size: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 1️⃣ WELCOME -->
+<div class="slide active">
+    <h1>💖 Welcome 💖</h1>
+
+    <p>
+        With love in our hearts,<br>
+        we invite you to witness our beautiful journey ✨
+    </p>
+
+    <p>
+        From the day we met… to our little miracle 👶
+    </p>
+
+    <h2>🌸 Our Valaikappu Journey 🌸</h2>
+
+    <h3 style="margin-top:15px; color:#d46a92;">
+        📅 10 May 2026
+    </h3>
+</div>
+
+<!-- 2️⃣ FIRST MEET -->
+<div class="slide">
+    <img src="images/teachers.jpg">
+
+    <h1>📚 First Meet</h1>
+
+    <p>
+        Two educators from different worlds —<br>
+        one shaping minds through Computer Science 💻<br>
+        and the other explaining the universe through Physics ⚛️<br>
+        met… and unknowingly began a beautiful journey.
+    </p>
+</div>
+
+<!-- 3️⃣ LOVE -->
+<div class="slide">
+    <img src="images/love.jpg">
+
+    <h1>💖 Love</h1>
+
+    <p>
+        From friendship to endless conversations…<br>
+        something magical slowly grew between us.
+    </p>
+</div>
+
+<!-- 4️⃣ MARRIAGE -->
+<div class="slide">
+    <img src="images/marriage.jpg">
+
+    <h1>💍 Marriage</h1>
+
+    <p>
+        Two hearts, two traditions, one journey of love.<br>
+        With family blessings, our life together began.
+    </p>
+</div>
+
+<!-- 5️⃣ FINAL -->
+<div class="slide">
+    <img src="images/pregnancy.jpg">
+
+    <h1>👶 Our New Chapter</h1>
+
+    <p>
+        A tiny heartbeat has joined our journey 💕<br>
+        We are waiting with joy to meet our little one.
+    </p>
+
+    <h2>🌸 Valaikappu Ceremony 🌸</h2>
+
+    <p>
+        Your blessings mean everything ✨<br>
+        Celebrating motherhood, love & new beginnings.
+    </p>
+</div>
+
+<!-- NAV BUTTONS -->
+<button class="nav-btn prev" onclick="prevSlide()">⬅️</button>
+<button class="nav-btn next" onclick="nextSlide()">➡️</button>
+
+<!-- DOTS -->
+<div class="dots" id="dots"></div>
+
+<script>
+let current = 0;
+const slides = document.querySelectorAll(".slide");
+const dotsContainer = document.getElementById("dots");
+
+// create dots
+slides.forEach(() => {
+    let dot = document.createElement("span");
+    dot.classList.add("dot");
+    dotsContainer.appendChild(dot);
+});
+
+const dots = document.querySelectorAll(".dot");
+
+function showSlide(index) {
+    slides.forEach(s => s.classList.remove("active"));
+    dots.forEach(d => d.classList.remove("active-dot"));
+
+    slides[index].classList.add("active");
+    dots[index].classList.add("active-dot");
+}
+
+function nextSlide() {
+    current++;
+    if (current >= slides.length) current = 0;
+    showSlide(current);
+}
+
+function prevSlide() {
+    current--;
+    if (current < 0) current = slides.length - 1;
+    showSlide(current);
+}
+
+showSlide(0);
+</script>
+
+</body>
+</html>
